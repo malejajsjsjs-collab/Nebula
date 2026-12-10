@@ -1,0 +1,286 @@
+/* =====================================================
+   STYLES-EXTRA: se carga DESPUÉS de styles.css
+   Incluye: estilos del menú (.navbar), sección Ecobin,
+   galería de producción, fotos del equipo y visor.
+   ===================================================== */
+
+/* ---------- MENÚ (reemplaza los estilos viejos de .header) ---------- */
+.navbar nav a {
+    font-size: .9rem;
+    color: var(--muted);
+    transition: .2s;
+}
+
+.navbar nav a:hover {
+    color: #fff;
+}
+
+.navbar nav a.nav-contact {
+    border: 1px solid #8e68c9;
+    border-radius: 99px;
+    padding: 8px 17px;
+    color: #fff;
+}
+
+@media (max-width: 950px) {
+    .navbar nav { gap: 12px; }
+    .navbar nav a { font-size: .8rem; }
+}
+
+@media (max-width: 700px) {
+    .navbar nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 18px 6%;
+        background: rgba(16, 9, 31, .97);
+        border-bottom: 1px solid var(--line);
+    }
+    .navbar nav a { font-size: .95rem; padding: 9px 0; }
+    .navbar nav a.nav-contact { align-self: flex-start; padding: 7px 15px; }
+    .menu-toggle { display: block; }
+}
+
+/* ---------- FOOTER ---------- */
+footer .footer-logo {
+    width: 150px;
+    height: auto;
+    display: block;
+}
+
+footer .footer-logo img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ---------- FOTOS (figure.shot) ---------- */
+.shot {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 50% 45%, #834fd13d, transparent 60%),
+        #191128;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.shot:hover img {
+    transform: scale(1.04);
+}
+
+.shot figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 36px 16px 14px;
+    font-size: .85rem;
+    line-height: 1.4;
+    color: var(--white);
+    background: linear-gradient(to top, rgba(16, 9, 31, .92), transparent);
+    pointer-events: none;
+}
+
+/* Si la foto no carga: se muestra un aviso con el nombre del archivo */
+.shot.missing {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.shot.missing img { display: none; }
+
+.shot.missing::before {
+    content: "Falta la imagen: " attr(data-file);
+    font-size: .75rem;
+    letter-spacing: .06em;
+    color: #c4b0e5;
+}
+
+/* ---------- ECOBIN ---------- */
+.ecobin-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.shot.poster {
+    aspect-ratio: 3 / 4;
+}
+
+.shot.poster img {
+    object-fit: contain;
+}
+
+.ecobin-text .lead {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    color: var(--white);
+}
+
+.ecobin-text p {
+    color: var(--muted);
+    max-width: 62ch;
+    margin-bottom: 14px;
+}
+
+.ecobin-text .lead { margin-bottom: 16px; }
+
+.ecobin-list {
+    list-style: none;
+    margin: 18px 0 28px;
+    display: grid;
+    gap: 10px;
+}
+
+.ecobin-list li {
+    padding-left: 28px;
+    position: relative;
+    color: var(--white);
+}
+
+.ecobin-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: var(--purple);
+    text-shadow: 0 0 12px #a879ff88;
+}
+
+.shot.wide {
+    aspect-ratio: 16 / 10;
+}
+
+/* ---------- GALERÍA DE PRODUCCIÓN ---------- */
+.process {
+    margin-top: 90px;
+}
+
+.sub-title {
+    font: 1.35rem/1.4 var(--head);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.process-grid .shot {
+    aspect-ratio: 3 / 4;
+}
+
+.process-grid .shot,
+.team-photos .shot,
+.project-shot,
+.shot.wide {
+    cursor: zoom-in;
+}
+
+/* ---------- FOTOS DEL EQUIPO ---------- */
+.team-photos {
+    max-width: 1180px;
+    margin: 0 auto 28px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.team-photos .shot {
+    aspect-ratio: 16 / 10;
+}
+
+/* ---------- PROYECTO DESTACADO ---------- */
+.project-shot {
+    min-height: 280px;
+    aspect-ratio: 16 / 10;
+}
+
+.project-shot img {
+    object-fit: contain;
+}
+
+/* ---------- VISOR DE FOTOS ---------- */
+.lightbox {
+    width: min(92vw, 1000px);
+    max-height: 92vh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #130b25;
+    color: var(--white);
+    overflow: hidden;
+}
+
+.lightbox::backdrop {
+    background: rgba(8, 5, 16, .88);
+    backdrop-filter: blur(6px);
+}
+
+.lightbox img {
+    display: block;
+    width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    background: #0b0616;
+}
+
+.lightbox p {
+    padding: 14px 20px 18px;
+    font-size: .95rem;
+    color: var(--muted);
+}
+
+.lightbox button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(16, 9, 31, .85);
+    color: #fff;
+    font-size: 1rem;
+}
+
+.lightbox button:focus-visible,
+.menu-toggle:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 950px) {
+    .ecobin-grid { grid-template-columns: 1fr; gap: 32px; }
+    .shot.poster { max-width: 420px; margin: 0 auto; width: 100%; }
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+    .team-photos { grid-template-columns: 1fr; }
+    .process { margin-top: 64px; }
+    .sub-title { font-size: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shot img { transition: none; }
+    .shot:hover img { transform: none; }
+}
